@@ -138,6 +138,7 @@ class AccountController extends Controller
 
         $validated = $request->validate([
             'new_balance' => 'required|numeric',
+            'category_id' => 'nullable|exists:categories,id',
             'notes' => 'nullable|string|max:255',
         ]);
 
@@ -152,6 +153,7 @@ class AccountController extends Controller
                 Transaction::create([
                     'user_id' => $request->user()->id,
                     'account_id' => $account->id,
+                    'category_id' => $validated['category_id'] ?? null,
                     'type' => $difference > 0 ? 'income' : 'expense',
                     'amount' => abs($difference),
                     'transaction_date' => Carbon::now(),
